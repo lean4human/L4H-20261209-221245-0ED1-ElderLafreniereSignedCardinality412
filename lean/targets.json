@@ -24,6 +24,30 @@
           "value": "猜想询问，在宽度为 $2$ 或 $3$ 的矩形上，秩的层数为偶数是否足以使每一个行运动轨道内的带符号基数之和为零。"
         }
       },
+      "review": {
+        "boundary_cases": "The smallest allowed pairs are (2,1) and (3,2). Interval closure admits empty seeds and the orbit construction handles fixed points and repeated iterates.",
+        "correspondence": {
+          "conclusion": "Every admissible orbit has zero signed-cardinality sum, equivalently zero signed-cardinality average.",
+          "correspondence": "Subtracting one from both paper coordinates gives the ordered Fin product. Every orbit is nonempty, so dividing its sum by its size preserves the zero equality.",
+          "definitions": "The target uses the coordinatewise product order, interval closure, reverse-order toggles, distinct orbit states and weights set by the parity of normalized point rank.",
+          "hypotheses": "The target assumes m in {2,3}, positive n, even m+n−1, a complete reverse linear extension and an interval-closed seed.",
+          "reviewer": "site-review-DHIYbiCkBPqHH-EQ0U86zVNzH8GoAUQ0gVhW_lgM4jw",
+          "scope": "The review covers the full positive assertion for both values of m. Conjecture 4.9, enumeration and cyclic sieving are separate questions.",
+          "source_statement": "The frozen manuscript gives the full Conjecture 4.12 from §4.2, p. 29 of arXiv:2307.08520v2 and its equivalent zero-sum formulation."
+        },
+        "dependencies": "The correspondence uses §2.1 and Definitions 2.1, 2.6, 2.9, 2.24 and 3.17 of the paper. The Lean target imports Mathlib alone.",
+        "domains": "Natural-number dimensions, a finite product partial order, interval-closed subsets and integer signed cardinalities are the domains of the target.",
+        "evidence": {
+          "audit_sha256": "46facc5077274db216a1b72568080f7e05e74b6a7017ddc2df51280186dedcbf",
+          "owner_pull_request": 1,
+          "proposal_sha256": "717dd55bc619206193ea38a32605046289aaa68546a8771078a5aae8b953e085"
+        },
+        "nonvacuity": "Both branches have rectangles with linear extensions and interval-closed seeds. Every seed lies in its orbit by iteration zero.",
+        "preparer": "site-publication-e64d18b4a41505f63818396d1a8ee01a7b2cd610",
+        "reviewer": "site-review-DHIYbiCkBPqHH-EQ0U86zVNzH8GoAUQ0gVhW_lgM4jw",
+        "source_sha256": "71c1e4a602951ae5bd6c3e3576d26e7957be51496a98ac984411fc3fe2f10c39",
+        "target_digest": "87239593c04c56e7307060d1ba130aab35b5ab36914b92c052bf970809ad440b"
+      },
       "source": {
         "authors": [
           "Jennifer Elder",
@@ -38,7 +62,7 @@
         "revision": "e64d18b4a41505f63818396d1a8ee01a7b2cd610",
         "sha256": "71c1e4a602951ae5bd6c3e3576d26e7957be51496a98ac984411fc3fe2f10c39"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "87239593c04c56e7307060d1ba130aab35b5ab36914b92c052bf970809ad440b"
     }
   }
