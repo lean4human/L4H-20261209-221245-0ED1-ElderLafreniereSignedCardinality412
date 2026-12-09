@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-221245-0ED1-ElderLafreniereSignedCardinality412",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $m\\in\\{2,3\\}$ and $n\\ge 1$ be integers with $m+n-1$ even. For every such $m,n$, is signed cardinality $0$-mesic under rowmotion on the interval-closed sets of $[m]\\times[n]$? Equivalently, does every rowmotion orbit $O$ satisfy $\\sum_{I\\in O}\\operatorname{SC}(I)=0$?",
+          "title": "Signed cardinality under rowmotion on interval-closed sets (Elder–Lafrenière–McNicholas–Striker–Welch, Conjecture 4.12)",
+          "value": "The conjecture asks whether the parity of the number of ranks forces signed cardinality to cancel within each individual rowmotion orbit on rectangles of width $2$ or $3$."
+        },
+        "zh": {
+          "statement": "设整数 $m\\in\\{2,3\\}$、$n\\ge 1$，且 $m+n-1$ 为偶数。对所有这样的 $m,n$，$[m]\\times[n]$ 的区间闭集在行运动下的带符号基数是否具有平均值为 $0$ 的同均性？等价地，每个行运动轨道 $O$ 是否都满足 $\\sum_{I\\in O}\\operatorname{SC}(I)=0$？",
+          "title": "区间闭集在行运动下的带符号基数（Elder–Lafrenière–McNicholas–Striker–Welch 猜想 4.12）",
+          "value": "猜想询问，在宽度为 $2$ 或 $3$ 的矩形上，秩的层数为偶数是否足以使每一个行运动轨道内的带符号基数之和为零。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jennifer Elder",
+          "Nadia Lafrenière",
+          "Erin McNicholas",
+          "Jessica Striker",
+          "Amanda Welch"
+        ],
+        "locator": "arXiv:2307.08520v2, §4.2, Conjecture 4.12, p. 29.",
+        "path": "README.md",
+        "prior_credit": "Elder, Lafrenière, McNicholas, Striker and Welch pose Conjecture 4.12 and report testing it on posets with at most 30 elements. The pinned TrureTuring declaration refutes the conjecture by certifying a 73-state rowmotion orbit with signed-cardinality sum −1 on a 3 by 12 rectangle.",
+        "revision": "e64d18b4a41505f63818396d1a8ee01a7b2cd610",
+        "sha256": "71c1e4a602951ae5bd6c3e3576d26e7957be51496a98ac984411fc3fe2f10c39"
+      },
+      "state": "preparing",
+      "target_digest": "87239593c04c56e7307060d1ba130aab35b5ab36914b92c052bf970809ad440b"
+    }
+  }
 }
