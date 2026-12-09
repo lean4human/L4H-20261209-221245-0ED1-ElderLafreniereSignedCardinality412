@@ -1,0 +1,127 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $m\\in\\{2,3\\}$ and $n\\ge 1$ be integers with $m+n-1$ even.",
+      "id": "dimensions-and-parity",
+      "lean_fragment": "  ∀ (m n N : ℕ), (m = 2 ∨ m = 3) → 1 ≤ n → Even (m + n - 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $[k]=\\{1,\\ldots,k\\}$ with its usual order, and $[m]\\times[n]$ has the coordinatewise order.",
+      "id": "rectangle-and-order",
+      "lean_fragment": "abbrev ElderLafreniere412.Point (m n : ℕ) := Fin m × Fin n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A subset $I$ is interval-closed if $x,z\\in I$ and $x\\le y\\le z$ imply $y\\in I$.",
+      "id": "interval-closed-subsets",
+      "lean_fragment": "      ∀ (I : Set (ElderLafreniere412.Point m n)), I.OrdConnected →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The toggle at $x$ reverses membership of $x$ when the resulting set is interval-closed, and otherwise leaves the set as it was.",
+      "id": "toggle-membership",
+      "lean_fragment": "noncomputable def ElderLafreniere412.toggle {P : Type*} [PartialOrder P]\n    (x : P) (S : Set P) : Set P := by\n  classical\n  exact if (S ∆ {x}).OrdConnected then S ∆ {x} else S",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Rowmotion applies each toggle once in the reverse order of a linear extension.",
+      "id": "rowmotion-order",
+      "lean_fragment": "def ElderLafreniere412.ReverseExtension {P : Type*} [PartialOrder P] {N : ℕ}\n    (e : Fin N ≃ P) : Prop :=\n  ∀ x y : P, x < y → (e.symm y).val < (e.symm x).val\n\n/-- Toggle membership of the point when the resulting set is interval-closed. -/\nnoncomputable def ElderLafreniere412.toggle {P : Type*} [PartialOrder P]\n    (x : P) (S : Set P) : Set P := by\n  classical\n  exact if (S ∆ {x}).OrdConnected then S ∆ {x} else S\n\n/-- One rowmotion step is the state after all N toggles in the enumeration. -/\nnoncomputable def ElderLafreniere412.trace {P : Type*} [PartialOrder P] {N : ℕ}\n    (e : Fin N ≃ P) (I : Set P) : ℕ → Set P\n  | 0 => I\n  | k + 1 =>\n    if h : k < N then\n      ElderLafreniere412.toggle (e ⟨k, h⟩) (ElderLafreniere412.trace e I k)\n    else ElderLafreniere412.trace e I k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The orbit of $I$ consists of the distinct iterates of rowmotion starting at $I$, including $I$ itself.",
+      "id": "distinct-orbit-states",
+      "lean_fragment": "noncomputable def ElderLafreniere412.literalOrbit {m n N : ℕ}\n    (e : Fin N ≃ ElderLafreniere412.Point m n) (I : Set (ElderLafreniere412.Point m n)) :\n    Finset (Set (ElderLafreniere412.Point m n)) := by\n  classical\n  exact Finset.univ.filter (fun S => ∃ k : ℕ, (fun T => ElderLafreniere412.trace e T N)^[k] I = S)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The rank of $(i,j)$ is $i+j-2$. Its weight is $1$ at even rank and $-1$ at odd rank. The signed cardinality $\\operatorname{SC}(I)$ is the sum of these weights over $I$.",
+      "id": "rank-and-signed-cardinality",
+      "lean_fragment": "def ElderLafreniere412.signedWeight {m n : ℕ} (x : ElderLafreniere412.Point m n) : ℤ :=\n  if Even (x.1.val + x.2.val) then 1 else -1\n\nnoncomputable def ElderLafreniere412.signedCardinality {m n : ℕ}\n    (I : Set (ElderLafreniere412.Point m n)) : ℤ := by\n  classical\n  exact ∑ x ∈ Finset.univ.filter (fun x => x ∈ I), ElderLafreniere412.signedWeight x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The orbit average is the sum of $\\operatorname{SC}$ over the orbit divided by the number of distinct sets in the orbit.",
+      "id": "orbit-average",
+      "lean_fragment": "        ∑ S ∈ ElderLafreniere412.literalOrbit e I, ElderLafreniere412.signedCardinality S = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such $m,n$, is signed cardinality $0$-mesic under rowmotion on the interval-closed sets of $[m]\\times[n]$? Equivalently, does every rowmotion orbit $O$ satisfy $\\sum_{I\\in O}\\operatorname{SC}(I)=0$?",
+      "id": "zero-mesic-conclusion",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (m n N : ℕ), (m = 2 ∨ m = 3) → 1 ≤ n → Even (m + n - 1) →\n    ∀ (e : Fin N ≃ ElderLafreniere412.Point m n), ElderLafreniere412.ReverseExtension e →\n      ∀ (I : Set (ElderLafreniere412.Point m n)), I.OrdConnected →\n        ∑ S ∈ ElderLafreniere412.literalOrbit e I, ElderLafreniere412.signedCardinality S = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e64d18b4a41505f63818396d1a8ee01a7b2cd610",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the universal conjecture using a zero integer sum over distinct states to express a zero orbit average.",
+      "credit": "Jennifer Elder, Nadia Lafrenière, Erin McNicholas, Jessica Striker and Amanda Welch pose Conjecture 4.12 in arXiv:2307.08520v2. The cited TrureTuring declaration provides the later formal refutation.",
+      "motivation": "The conjecture asks whether an even number of rank levels forces signed-cardinality cancellation on each interval-closed rowmotion orbit when the first chain has length two or three.",
+      "statement": "Let $m\\in\\{2,3\\}$ and $n\\ge 1$ be integers with $m+n-1$ even. For every such $m,n$, is signed cardinality $0$-mesic under rowmotion on the interval-closed sets of $[m]\\times[n]$? Equivalently, does every rowmotion orbit $O$ satisfy $\\sum_{I\\in O}\\operatorname{SC}(I)=0$?",
+      "title": "Signed cardinality under rowmotion on interval-closed sets (Elder–Lafrenière–McNicholas–Striker–Welch, Conjecture 4.12)"
+    },
+    "zh": {
+      "contribution": "Lean 目标保留尺寸、奇偶性及每个轨道的全称量词，在每条轨道的不同状态上用整数和为零表达平均值为零。",
+      "credit": "Jennifer Elder、Nadia Lafrenière、Erin McNicholas、Jessica Striker 和 Amanda Welch 在 arXiv:2307.08520v2 提出猜想 4.12。后续形式化否证来自固定版本的 TrureTuring 声明。",
+      "motivation": "猜想 4.12 询问，在第一条链长度为二或三且矩形的秩层数为偶数时，每个区间闭集行运动轨道上的带符号基数之和是否为零。",
+      "statement": "设整数 $m\\in\\{2,3\\}$、$n\\ge 1$，且 $m+n-1$ 为偶数。对所有这样的 $m,n$，$[m]\\times[n]$ 的区间闭集在行运动下的带符号基数是否具有平均值为 $0$ 的同均性？等价地，每个行运动轨道 $O$ 是否都满足 $\\sum_{I\\in O}\\operatorname{SC}(I)=0$？",
+      "title": "区间闭集在行运动下的带符号基数（Elder–Lafrenière–McNicholas–Striker–Welch 猜想 4.12）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-221245-0ED1-ElderLafreniereSignedCardinality412",
+  "review_scope": {
+    "boundary_cases": "The smallest allowed pairs are (2,1) and (3,2). Interval closure admits empty seeds and the orbit construction handles fixed points and repeated iterates.",
+    "correspondence": {
+      "conclusion": "Every admissible orbit has zero signed-cardinality sum, equivalently zero signed-cardinality average.",
+      "correspondence": "Subtracting one from both paper coordinates gives the ordered Fin product. Every orbit is nonempty, so dividing its sum by its size preserves the zero equality.",
+      "definitions": "The target uses the coordinatewise product order, interval closure, reverse-order toggles, distinct orbit states and weights set by the parity of normalized point rank.",
+      "hypotheses": "The target assumes m in {2,3}, positive n, even m+n−1, a complete reverse linear extension and an interval-closed seed.",
+      "reviewer": "site-review-DHIYbiCkBPqHH-EQ0U86zVNzH8GoAUQ0gVhW_lgM4jw",
+      "scope": "The review covers the full positive assertion for both values of m. Conjecture 4.9, enumeration and cyclic sieving are separate questions.",
+      "source_statement": "The frozen manuscript gives the full Conjecture 4.12 from §4.2, p. 29 of arXiv:2307.08520v2 and its equivalent zero-sum formulation."
+    },
+    "dependencies": "The correspondence uses §2.1 and Definitions 2.1, 2.6, 2.9, 2.24 and 3.17 of the paper. The Lean target imports Mathlib alone.",
+    "domains": "Natural-number dimensions, a finite product partial order, interval-closed subsets and integer signed cardinalities are the domains of the target.",
+    "nonvacuity": "Both branches have rectangles with linear extensions and interval-closed seeds. Every seed lies in its orbit by iteration zero.",
+    "preparer": "site-publication-e64d18b4a41505f63818396d1a8ee01a7b2cd610",
+    "reviewer": "site-review-DHIYbiCkBPqHH-EQ0U86zVNzH8GoAUQ0gVhW_lgM4jw",
+    "source_sha256": "71c1e4a602951ae5bd6c3e3576d26e7957be51496a98ac984411fc3fe2f10c39",
+    "target_digest": "87239593c04c56e7307060d1ba130aab35b5ab36914b92c052bf970809ad440b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jennifer Elder",
+      "Nadia Lafrenière",
+      "Erin McNicholas",
+      "Jessica Striker",
+      "Amanda Welch"
+    ],
+    "locator": "arXiv:2307.08520v2, §4.2, Conjecture 4.12, p. 29.",
+    "path": "README.md",
+    "prior_credit": "Elder, Lafrenière, McNicholas, Striker and Welch pose Conjecture 4.12 and report testing it on posets with at most 30 elements. The pinned TrureTuring declaration refutes the conjecture by certifying a 73-state rowmotion orbit with signed-cardinality sum −1 on a 3 by 12 rectangle.",
+    "revision": "e64d18b4a41505f63818396d1a8ee01a7b2cd610",
+    "sha256": "71c1e4a602951ae5bd6c3e3576d26e7957be51496a98ac984411fc3fe2f10c39"
+  },
+  "source_digest": "71c1e4a602951ae5bd6c3e3576d26e7957be51496a98ac984411fc3fe2f10c39",
+  "sources": {
+    "README.md": {
+      "sha256": "71c1e4a602951ae5bd6c3e3576d26e7957be51496a98ac984411fc3fe2f10c39"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators symmDiff\n\nabbrev ElderLafreniere412.Point (m n : ℕ) := Fin m × Fin n\n\n/-- A complete enumeration in which each strictly larger point comes first. -/\ndef ElderLafreniere412.ReverseExtension {P : Type*} [PartialOrder P] {N : ℕ}\n    (e : Fin N ≃ P) : Prop :=\n  ∀ x y : P, x < y → (e.symm y).val < (e.symm x).val\n\n/-- Toggle membership of the point when the resulting set is interval-closed. -/\nnoncomputable def ElderLafreniere412.toggle {P : Type*} [PartialOrder P]\n    (x : P) (S : Set P) : Set P := by\n  classical\n  exact if (S ∆ {x}).OrdConnected then S ∆ {x} else S\n\n/-- One rowmotion step is the state after all N toggles in the enumeration. -/\nnoncomputable def ElderLafreniere412.trace {P : Type*} [PartialOrder P] {N : ℕ}\n    (e : Fin N ≃ P) (I : Set P) : ℕ → Set P\n  | 0 => I\n  | k + 1 =>\n    if h : k < N then\n      ElderLafreniere412.toggle (e ⟨k, h⟩) (ElderLafreniere412.trace e I k)\n    else ElderLafreniere412.trace e I k\n\n/-- The distinct states reached by iterating rowmotion from I. -/\nnoncomputable def ElderLafreniere412.literalOrbit {m n N : ℕ}\n    (e : Fin N ≃ ElderLafreniere412.Point m n) (I : Set (ElderLafreniere412.Point m n)) :\n    Finset (Set (ElderLafreniere412.Point m n)) := by\n  classical\n  exact Finset.univ.filter (fun S => ∃ k : ℕ, (fun T => ElderLafreniere412.trace e T N)^[k] I = S)\n\n/-- Definition 3.17 with zero-based coordinates. -/\ndef ElderLafreniere412.signedWeight {m n : ℕ} (x : ElderLafreniere412.Point m n) : ℤ :=\n  if Even (x.1.val + x.2.val) then 1 else -1\n\nnoncomputable def ElderLafreniere412.signedCardinality {m n : ℕ}\n    (I : Set (ElderLafreniere412.Point m n)) : ℤ := by\n  classical\n  exact ∑ x ∈ Finset.univ.filter (fun x => x ∈ I), ElderLafreniere412.signedWeight x\n\n/-- Conjecture 4.12 of Elder, Lafrenière, McNicholas, Striker and Welch. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (m n N : ℕ), (m = 2 ∨ m = 3) → 1 ≤ n → Even (m + n - 1) →\n    ∀ (e : Fin N ≃ ElderLafreniere412.Point m n), ElderLafreniere412.ReverseExtension e →\n      ∀ (I : Set (ElderLafreniere412.Point m n)), I.OrdConnected →\n        ∑ S ∈ ElderLafreniere412.literalOrbit e I, ElderLafreniere412.signedCardinality S = 0\n",
+    "state": "preparing",
+    "target_digest": "87239593c04c56e7307060d1ba130aab35b5ab36914b92c052bf970809ad440b"
+  },
+  "target_id": "proposition"
+}
