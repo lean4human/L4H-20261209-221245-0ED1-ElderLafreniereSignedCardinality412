@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The m = 2 branch has positive odd n beginning at 1. The m = 3 branch has positive even n beginning at 2.",
+      "clause": "dimensions-and-parity",
+      "conclusion": "Every rectangle meeting these premises is subject to the zero-sum condition on all its rowmotion orbits.",
+      "definitions": "There are m+n−1 rank levels, with normalized ranks from zero to m+n−2.",
+      "dependencies": "Positive dimensions ensure that Lean natural subtraction in m+n−1 gives the same value as integer subtraction.",
+      "hypotheses": "The disjunction on m, the bound 1 ≤ n and Even (m+n−1) express the paper’s dimension restrictions.",
+      "nonvacuity": "Both [2] × [1] and [3] × [2] meet the premises and admit a reverse extension and interval-closed seeds.",
+      "quantifiers": "The claim ranges over every positive n and both m = 2 and m = 3 subject to the parity premise.",
+      "scope_and_credit": "These are the conditions of Conjecture 4.12 on p. 29. The reported tests up to 30 elements are background.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With n = 1 the second coordinate is unique and the product is the full first chain.",
+      "clause": "rectangle-and-order",
+      "conclusion": "Fin m × Fin n represents the full product poset whose subsets enter the conjecture.",
+      "definitions": "The bijection sends (i,j) to Fin coordinates of values (i−1,j−1) and preserves and reflects order.",
+      "dependencies": "The Mathlib Fin and product orders give the standard chain order and coordinatewise comparison.",
+      "hypotheses": "The point type is defined for any dimensions and used in the target with the paper’s positive dimensions.",
+      "nonvacuity": "The pair (1,1) represents an actual point for every admitted rectangle.",
+      "quantifiers": "The product includes every ordered pair of points from the two chains and compares every pair coordinatewise.",
+      "scope_and_credit": "Section 2.1 on p. 3 gives the chain and product order used in Conjecture 4.12.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set is allowed, equal endpoints are covered and incomparable endpoints impose no intermediate-point condition.",
+      "clause": "interval-closed-subsets",
+      "conclusion": "Every point between members belongs to the same subset, as required by interval closure.",
+      "definitions": "Set.OrdConnected requires the full closed order interval between two members to lie in the subset.",
+      "dependencies": "Set.OrdConnected uses the Mathlib order interval for the same product order as the paper.",
+      "hypotheses": "The closure condition assumes membership of both endpoints and both coordinatewise inequalities.",
+      "nonvacuity": "Singletons and the whole rectangle supply interval-closed initial sets in each admitted rectangle.",
+      "quantifiers": "For every initial set I, the condition checks every two endpoints in I and each point between them.",
+      "scope_and_credit": "Definition 2.1 on p. 3 specifies interval closure, including the sets described in Example 2.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Toggling an empty set inserts a singleton, and toggling that singleton at the same point removes it.",
+      "clause": "toggle-membership",
+      "conclusion": "The conditional expression implements both membership branches and their identity cases in Definition 2.6.",
+      "definitions": "Symmetric difference with a singleton inserts an absent point or removes a present point.",
+      "dependencies": "Lean uses symmetric difference, singleton sets and a classical decision for the interval-closure test.",
+      "hypotheses": "The changed state must be OrdConnected. Failure of the closure test leaves the current state in place.",
+      "nonvacuity": "Every allowed rectangle contains a point at which the empty set toggles to a singleton.",
+      "quantifiers": "A toggle is defined at every point and may be applied to any interval-closed state.",
+      "scope_and_credit": "The toggle rule comes from Definition 2.6 on p. 4, with the surrounding section crediting Striker’s reference [27].",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Trace at zero is the input state. The value at N includes the toggle at index N−1 when N is positive.",
+      "clause": "rowmotion-order",
+      "conclusion": "The trace at N composes one toggle at each point from top to bottom, giving the paper’s rowmotion.",
+      "definitions": "ReverseExtension places y before x when x < y, and trace visits all entries in increasing index order.",
+      "dependencies": "Lemma 2.8 gives commutation of incomparable toggles, and the text after Definition 2.9 gives choice independence.",
+      "hypotheses": "The enumeration is a bijection from Fin N, and the reverse-extension inequality constrains comparable points.",
+      "nonvacuity": "Each finite rectangle has a decreasing lexicographic enumeration that satisfies the reverse-extension condition.",
+      "quantifiers": "For each admissible rectangle the target covers all reverse linear extensions, each enumerating every point once.",
+      "scope_and_credit": "Definition 2.9 on p. 5 gives the same map for every linear extension read in reverse.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zeroth iterate contributes I, fixed points yield singleton orbits and repeated states add no entries.",
+      "clause": "distinct-orbit-states",
+      "conclusion": "The resulting Finset contains exactly the distinct rowmotion states reached from I.",
+      "definitions": "The orbit filters the finite set of all subsets by the iterate condition and stores each state once.",
+      "dependencies": "The toggles are involutions on interval-closed states, so their composition is the finite bijection of the paper.",
+      "hypotheses": "The target assumes interval closure of the seed, and every toggle preserves closure on such states.",
+      "nonvacuity": "For every admissible seed, iteration zero witnesses membership of that seed in its orbit.",
+      "quantifiers": "For each allowed seed I, a candidate state belongs to its orbit when some natural iterate from I equals it.",
+      "scope_and_credit": "The paragraph after Definition 2.9 on p. 5 defines these orbits for the finite rowmotion action.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank zero contributes 1, rank one contributes −1, and the empty set has signed cardinality zero.",
+      "clause": "rank-and-signed-cardinality",
+      "conclusion": "The integer weight sum is the count of even-rank members minus the count of odd-rank members.",
+      "definitions": "The one-based rank i+j−2 equals the sum of the two Fin values, with weights 1 at even rank and −1 at odd rank.",
+      "dependencies": "Mathlib finite sums range over the filtered point universe and add the weights in the integers.",
+      "hypotheses": "Rank starts at zero at the least point, and the target applies the statistic to interval-closed orbit states.",
+      "nonvacuity": "An admitted rectangle contains singleton subsets at both ranks zero and one, realizing both signs.",
+      "quantifiers": "Each point has a rank-parity weight, and the statistic sums this weight over each member of a given subset.",
+      "scope_and_credit": "The rank normalization is in §2.1, p. 3. Definition 3.17 on p. 21 defines the statistic.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a singleton orbit the denominator is one, and a repeated iterate leaves the denominator unchanged.",
+      "clause": "orbit-average",
+      "conclusion": "For a positive denominator, average zero is equivalent to the integer sum being zero.",
+      "definitions": "The orbit average is the signed-cardinality sum divided by the size of the orbit.",
+      "dependencies": "Definition 2.24 gives the average of the statistic supplied by Definition 3.17.",
+      "hypotheses": "The denominator is positive since the orbit contains the initial set.",
+      "nonvacuity": "Every seed contributes its zeroth iterate, which supplies an orbit of positive size.",
+      "quantifiers": "The paper computes the average over each orbit individually, summing once for every distinct state.",
+      "scope_and_credit": "The normalization is the c = 0 instance of homomesy in Definition 2.24 on p. 10.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality applies to a singleton orbit and to cycles of any length in the finite action.",
+      "clause": "zero-mesic-conclusion",
+      "conclusion": "The equality asserts that signed cardinality has average zero on each admissible orbit by the positive-denominator equivalence.",
+      "definitions": "Every rowmotion orbit has a seed, and the final Lean expression sums signed cardinality over its distinct states.",
+      "dependencies": "The target imports Mathlib alone and uses the paper’s toggle, orbit and statistic definitions through the local formalization.",
+      "hypotheses": "The dimension, reverse-extension and interval-closure hypotheses all apply to the same orbit calculation.",
+      "nonvacuity": "Both dimension branches have legal initial sets and each of their orbits supplies a finite integer sum.",
+      "quantifiers": "The target is universal over admissible dimensions, complete reverse extensions and interval-closed seeds.",
+      "scope_and_credit": "The positive proposition is Conjecture 4.12 on p. 29. The pinned later TrureTuring theorem has the negative direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "717dd55bc619206193ea38a32605046289aaa68546a8771078a5aae8b953e085",
+  "repository": "lean4human/L4H-20261209-221245-0ED1-ElderLafreniereSignedCardinality412",
+  "reviewer_operation": "site-review-DHIYbiCkBPqHH-EQ0U86zVNzH8GoAUQ0gVhW_lgM4jw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and both translations include both permitted widths, positivity, parity, product order, interval closure, reverse-extension toggling, distinct orbit states and the rank-parity statistic. Every eligible orbit is nonempty. Therefore the Lean zero integer sum represents the complete universal assertion of zero orbit average.",
+  "source_digest": "71c1e4a602951ae5bd6c3e3576d26e7957be51496a98ac984411fc3fe2f10c39",
+  "target_id": "proposition"
+}
